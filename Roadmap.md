@@ -7,13 +7,13 @@ Below is the roadmap for Cognitive-LUIS-Programmatic. Please note that feature p
  
 _* References to yearly quarters (Q1, Q2, Q3, Q4) are calendar-based_
 
-## Next release (1.1)
+## Next release (v1.1)
 * Adds a batch of labeled examples to the app
 * Delete example labels
 * Review labeled examples
 * Create another types of entities
 
-## Implemented Features (1.0.3)
+## Implemented Features (v1.0.3)
 ### Apps, Intents and Entities
 * Get all
 * Get by id
