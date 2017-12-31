@@ -13,8 +13,6 @@ _* References to yearly quarters (Q1, Q2, Q3, Q4) are calendar-based_
 * Review labeled examples
 * Create another types of entities
 
-
-
 ## Implemented Features (1.0.3)
 ### Apps, Intents and Entities
 * Get all
