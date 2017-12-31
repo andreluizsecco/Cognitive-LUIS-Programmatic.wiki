@@ -1,0 +1,36 @@
+Below is the roadmap for Cognitive-LUIS-Programmatic. Please note that feature plans are all subject to change.
+
+## Schedule
+| Release | Time frame* |
+| ------- | ----------- |
+| 1.1     | Q1 2018     |
+ 
+_* References to yearly quarters (Q1, Q2, Q3, Q4) are calendar-based_
+
+## Next release (1.1)
+* Adds a batch of labeled examples to the app
+* Delete example labels
+* Review labeled examples
+* Create another types of entities
+
+
+
+## Implemented Features (1.0.3)
+### Apps, Intents and Entities
+* Get all
+* Get by id
+* Get by name
+* Add
+* Rename
+* Delete
+
+### Utterances (Examples)
+* Add labeled example to the app
+
+### Train
+* Sends a training request
+* Gets the training status of all models (intents and entities)
+
+### Publish
+* Publish app
+
