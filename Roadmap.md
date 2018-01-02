@@ -3,7 +3,7 @@ Below is the roadmap for Cognitive-LUIS-Programmatic. Please note that feature p
 ## Schedule
 | Release | Time frame* |
 | ------- | ----------- |
-| 1.1     | Q1 2018     |
+| 1.1     | Q1-Q2 2018     |
  
 _* References to yearly quarters (Q1, Q2, Q3, Q4) are calendar-based_
 
