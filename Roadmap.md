@@ -12,6 +12,7 @@ _* References to yearly quarters (Q1, Q2, Q3, Q4) are calendar-based_
 * Delete example labels
 * Review labeled examples
 * Create another types of entities
+* Code Refactoring
 
 ## Implemented Features (v1.0.3)
 ### Apps, Intents and Entities
