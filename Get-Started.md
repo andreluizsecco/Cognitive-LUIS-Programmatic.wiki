@@ -6,6 +6,8 @@ Use the namespace: `Cognitive.LUIS.Programmatic`
 var client = new LuisProgClient("Your_Subscription_Key");
 ```
 
+Below, you can see some examples:
+
 # Apps
 
 ### Getting apps
