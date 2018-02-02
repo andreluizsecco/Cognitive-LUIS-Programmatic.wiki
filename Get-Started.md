@@ -1,1 +1,201 @@
-### Comming soon!
+For all requests, you will need to instantiate the LuisProgClient class, passing your subscription key.
+
+Use the namespace: `Cognitive.LUIS.Programmatic`
+
+```csharp
+var client = new LuisProgClient("Your_Subscription_Key");
+```
+
+# Apps
+
+### Getting apps
+Get all:
+```csharp
+//Returns IReadOnlyCollection<LuisApp>
+var apps = client.GetAllAppsAsync();
+```
+Get by id:
+```csharp
+//Returns a LuisApp
+var apps = client.GetAllAppsAsync("24d2a592-165d-468f-8800-7778900afc11");
+```
+Get by name
+```csharp
+//Returns a LuisApp
+var apps = client.GetAppByNameAsync("AppTest");
+```
+
+### Create apps
+```csharp
+//Returns app id
+var appId = client.AddAppAsync(
+    name: "AppTest",
+    description: "App description",
+    culture: "en-us",
+    usageScenario: "SDK Test",
+    domain: "Testing",
+    initialVersionId: "0.1"
+);
+```
+
+### Rename apps
+```csharp
+//Returns a task
+client.RenameAppAsync(
+    id: "24d2a592-165d-468f-8800-7778900afc11",
+    name: "NewNameApp",
+    description: "New app description"
+);
+```
+
+### Delete apps
+```csharp
+//Returns a task
+client.DeleteAppAsync(id: "24d2a592-165d-468f-8800-7778900afc11");
+```
+
+# Intents
+
+### Getting app intents
+Get all:
+```csharp
+//Returns IReadOnlyCollection<Intent>
+var intents = client.GetAllIntentsAsync(
+   appId: "24d2a592-165d-468f-8800-7778900afc11",
+   appVersionId: "0.1"
+);
+```
+Get by id:
+```csharp
+//Returns an intent
+var intent = client.GetIntentByIdAsync(
+    id : "0f1d3aa8-e397-42d1-a1d0-de2529c36c4b",
+    appId: "24d2a592-165d-468f-8800-7778900afc11",
+    appVersionId: "0.1"
+);
+```
+Get by name
+```csharp
+//Returns an intent
+var intent = client.GetIntentByNameAsync(
+    name : "IntentTest",
+    appId: "24d2a592-165d-468f-8800-7778900afc11",
+    appVersionId: "0.1"
+);
+```
+
+### Create intents
+```csharp
+//Returns intent id
+var intentId = client.AddIntentAsync(
+    name: "IntentTest",
+    appId: "24d2a592-165d-468f-8800-7778900afc11",
+    appVersionId: "0.1"
+);
+```
+
+### Rename intents
+```csharp
+//Returns a task
+client.RenameIntentAsync(
+    id: "0f1d3aa8-e397-42d1-a1d0-de2529c36c4b",
+    name: "NewIntent",
+    appId: "24d2a592-165d-468f-8800-7778900afc11",
+    appVersionId: "0.1"
+);
+```
+
+### Delete intents
+```csharp
+//Returns a task
+client.DeleteIntentAsync(
+    id: "0f1d3aa8-e397-42d1-a1d0-de2529c36c4b",
+    appId: "24d2a592-165d-468f-8800-7778900afc11",
+    appVersionId: "0.1"
+);
+```
+
+# Entities
+
+### Getting app entities
+Get all:
+```csharp
+//Returns IReadOnlyCollection<Entity>
+var entities = client.GetAllEntitiesAsync(
+   appId: "24d2a592-165d-468f-8800-7778900afc11",
+   appVersionId: "0.1"
+);
+```
+Get by id:
+```csharp
+//Returns an entity
+var entity = client.GetEntityByIdAsync(
+    id : "6a90c45a-6eae-49ba-9744-34187296d586",
+    appId: "24d2a592-165d-468f-8800-7778900afc11",
+    appVersionId: "0.1"
+);
+```
+Get by name
+```csharp
+//Returns an entity
+var entity = client.GetEntityByNameAsync(
+    name : "EntityTest",
+    appId: "24d2a592-165d-468f-8800-7778900afc11",
+    appVersionId: "0.1"
+);
+```
+
+### Create entities
+```csharp
+//Returns entity id
+var entityId = client.AddEntityAsync(
+    name: "EntityTest",
+    appId: "24d2a592-165d-468f-8800-7778900afc11",
+    appVersionId: "0.1"
+);
+```
+
+### Rename entities
+```csharp
+//Returns a task
+client.RenameEntityAsync(
+    id: "6a90c45a-6eae-49ba-9744-34187296d586",
+    name: "NewEntity",
+    appId: "24d2a592-165d-468f-8800-7778900afc11",
+    appVersionId: "0.1"
+);
+```
+
+### Delete entities
+```csharp
+//Returns a task
+client.DeleteEntityAsync(
+    id: "6a90c45a-6eae-49ba-9744-34187296d586",
+    appId: "24d2a592-165d-468f-8800-7778900afc11",
+    appVersionId: "0.1"
+);
+```
+
+# Utterances
+
+### Add labeled example to the app
+```csharp
+var utterance = client.AddExampleAsync(
+    appId: "24d2a592-165d-468f-8800-7778900afc11",
+    appVersionId: "0.1",
+    new Example
+    {
+        Text = "Hello World!",
+        IntentName = "IntentTest", //intent name (previous created)
+        EntityLabels = new List<EntityLabel>
+        {
+            new EntityLabel
+            {
+                EntityName = "Greeting", //entity name (previous created)
+                StartCharIndex = 0,
+                EndCharIndex = 4
+            }
+        }
+    }
+);
+```
