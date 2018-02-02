@@ -199,3 +199,35 @@ var utterance = client.AddExampleAsync(
     }
 );
 ```
+
+# Train
+
+### Sends a training request
+```csharp
+//Returns the training details
+var details = client.TrainAsync(
+    appId: "24d2a592-165d-468f-8800-7778900afc11",
+    appVersionId: "0.1"
+);
+```
+
+### Gets the training status of all models (intents and entities)
+```csharp
+//Returns the training list
+var trainingList = client.GetTrainingStatusListAsync(
+    appId: "24d2a592-165d-468f-8800-7778900afc11",
+    appVersionId: "0.1"
+);
+```
+
+# Publish
+
+```csharp
+//Returns the publish details
+var publishDetails = client.PublishAsync(
+    appId: "24d2a592-165d-468f-8800-7778900afc11",
+    appVersionId: "0.1",
+    isStaging: false,
+    region: "westus" // If the app is created in "westeurope", then the publish location is also "westeurope". For all other app locations, the publish location is "westus"
+);
+```
