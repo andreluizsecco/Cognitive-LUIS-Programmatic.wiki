@@ -14,7 +14,7 @@ _* References to yearly quarters (Q1, Q2, Q3, Q4) are calendar-based_
 * Create another types of entities
 * Code Refactoring
 
-## Implemented Features (v1.0.3)
+## Implemented Features (v1.0.4)
 ### Apps, Intents and Entities
 * Get all
 * Get by id
