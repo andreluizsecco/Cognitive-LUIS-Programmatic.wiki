@@ -1,10 +1,18 @@
-For all requests, you will need to instantiate the LuisProgClient class, passing your subscription key.
+For all requests, you will need to instantiate the LuisProgClient class, passing your subscription key and their respective location.
 
-Use the namespace: `Cognitive.LUIS.Programmatic`
+**Use the namespace:** `Cognitive.LUIS.Programmatic`
 
+**Available Locations:**
+* WestUS
+* WestEurope
+* AustraliaEast
+
+Ex:
 ```csharp
-var client = new LuisProgClient("Your_Subscription_Key");
+var client = new LuisProgClient("Your_Subscription_Key", Location.WestUS);
 ```
+
+
 
 Below, you can see some examples:
 
