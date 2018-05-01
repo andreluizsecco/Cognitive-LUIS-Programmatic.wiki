@@ -11,8 +11,12 @@ _* References to yearly quarters (Q1, Q2, Q3, Q4) are calendar-based_
 * Adds a batch of labeled examples to the app
 * Delete example labels
 * Review labeled examples
+* Implement "skip" and "take" parameters for GetAll methods ([Issue #5](https://github.com/andreluizsecco/Cognitive-LUIS-Programmatic/issues/5))
 * Create another types of entities
 * Code Refactoring
+
+## Backlog
+* Resource to get final status of the training/publishing request sent ([Issue #7](https://github.com/andreluizsecco/Cognitive-LUIS-Programmatic/issues/7))
 
 ## Implemented Features (v1.0.4)
 ### Apps, Intents and Entities
@@ -32,4 +36,3 @@ _* References to yearly quarters (Q1, Q2, Q3, Q4) are calendar-based_
 
 ### Publish
 * Publish app
-
