@@ -8,9 +8,9 @@ Below is the roadmap for Cognitive-LUIS-Programmatic. Please note that feature p
 _* References to yearly quarters (Q1, Q2, Q3, Q4) are calendar-based_
 
 ## Next release (v1.1)
-* Adds a batch of labeled examples to the app
-* Delete example labels
-* Review labeled examples
+* Adds a batch of labeled examples to the app ([Issue #10](https://github.com/andreluizsecco/Cognitive-LUIS-Programmatic/issues/10))
+* Delete example labels ([Issue #11](https://github.com/andreluizsecco/Cognitive-LUIS-Programmatic/issues/11))
+* Review labeled examples ([Issue #12](https://github.com/andreluizsecco/Cognitive-LUIS-Programmatic/issues/12))
 * Implement "skip" and "take" parameters for GetAll methods ([Issue #5](https://github.com/andreluizsecco/Cognitive-LUIS-Programmatic/issues/5))
 * Resource to get final status of the training/publishing request sent ([Issue #7](https://github.com/andreluizsecco/Cognitive-LUIS-Programmatic/issues/7))
 * Code Refactoring
