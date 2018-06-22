@@ -3,22 +3,27 @@ Below is the roadmap for Cognitive-LUIS-Programmatic. Please note that feature p
 ## Schedule
 | Release | Time frame* |
 | ------- | ----------- |
-| 1.1     | Q1-Q2 2018     |
+| 1.2     | -     |
  
 _* References to yearly quarters (Q1, Q2, Q3, Q4) are calendar-based_
-
-## Next release (v1.1)
-* Adds a batch of labeled examples to the app ([Issue #10](https://github.com/andreluizsecco/Cognitive-LUIS-Programmatic/issues/10))
-* Delete example labels ([Issue #11](https://github.com/andreluizsecco/Cognitive-LUIS-Programmatic/issues/11))
-* Review labeled examples ([Issue #12](https://github.com/andreluizsecco/Cognitive-LUIS-Programmatic/issues/12))
-* Implement "skip" and "take" parameters for GetAll methods ([Issue #5](https://github.com/andreluizsecco/Cognitive-LUIS-Programmatic/issues/5))
-* Resource to get final status of the training request sent ([Issue #7](https://github.com/andreluizsecco/Cognitive-LUIS-Programmatic/issues/7))
-* Code Refactoring
 
 ## Backlog
 * Create another types of entities
 
-## Implemented Features (v1.0.4)
+## New Features and changes in v1.1.0 (latest released version)
+### Apps, Intents and Entities
+* "skip" and "take" optional parameters for GetAll methods ([Issue #5](https://github.com/andreluizsecco/Cognitive-LUIS-Programmatic/issues/5))
+* Optional parameter to remove all utterances when deleting intents
+### Utterances (Examples)
+* Adds a batch of labeled examples to the app ([Issue #10](https://github.com/andreluizsecco/Cognitive-LUIS-Programmatic/issues/10))
+* Review labeled examples ([Issue #12](https://github.com/andreluizsecco/Cognitive-LUIS-Programmatic/issues/12))
+* Delete example labels ([Issue #11](https://github.com/andreluizsecco/Cognitive-LUIS-Programmatic/issues/11))
+### Train
+* Get the final status of the training request ([Issue #7](https://github.com/andreluizsecco/Cognitive-LUIS-Programmatic/issues/7))
+### Others
+* Changed "Location" enum name to "Regions" [**Breaking Change**] ([Issue #13](https://github.com/andreluizsecco/Cognitive-LUIS-Programmatic/issues/13))
+
+## Features in v1.0.4
 ### Apps, Intents and Entities
 * Get all
 * Get by id
