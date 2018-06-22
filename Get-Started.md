@@ -1,4 +1,4 @@
-For all requests, you will need to instantiate the LuisProgClient class, passing your subscription key and their respective Azure region.
+For all requests, you will need to instantiate the LuisProgClient class, passing your authoring key and their respective Azure region.
 
 **Use the namespace:** `Cognitive.LUIS.Programmatic`
 
