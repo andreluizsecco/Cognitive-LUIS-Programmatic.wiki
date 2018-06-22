@@ -10,7 +10,7 @@ _* References to yearly quarters (Q1, Q2, Q3, Q4) are calendar-based_
 ## Backlog
 * Create another types of entities
 
-***
+<br/>
 
 ## New Features and changes in v1.1.0 (latest released version)
 ### Apps, Intents and Entities
@@ -25,7 +25,7 @@ _* References to yearly quarters (Q1, Q2, Q3, Q4) are calendar-based_
 ### Others
 * Changed "Location" enum name to "Regions" [**Breaking Change**] ([Issue #13](https://github.com/andreluizsecco/Cognitive-LUIS-Programmatic/issues/13))
 
-***
+<br/>
 
 ## Features in v1.0.4
 ### Apps, Intents and Entities
