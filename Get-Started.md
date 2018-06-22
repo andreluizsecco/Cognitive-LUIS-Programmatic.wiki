@@ -1,18 +1,20 @@
-For all requests, you will need to instantiate the LuisProgClient class, passing your subscription key and their respective location.
+For all requests, you will need to instantiate the LuisProgClient class, passing your subscription key and their respective Azure region.
 
 **Use the namespace:** `Cognitive.LUIS.Programmatic`
 
-**Available Locations:**
+**Available Regions:**
 * WestUS
 * WestEurope
 * AustraliaEast
 
+_* This guide is valid for 1.1.0 version_
+
 Ex:
 ```csharp
-var client = new LuisProgClient("Your_Subscription_Key", Location.WestUS);
+var client = new LuisProgClient("Your_Authoring_Key", Regions.WestUS);
 ```
 
-
+Where is my Authoring Key? Check this link: [Undestand your LUIS keys](https://docs.microsoft.com/en-us/azure/cognitive-services/luis/luis-concept-keys)
 
 Below, you can see some examples:
 
