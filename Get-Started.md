@@ -30,7 +30,7 @@ Below, you can see some examples:
 # Apps
 
 ### Getting apps
-Get all:
+**1) Get all:**
 ```csharp
 //Returns IReadOnlyCollection<LuisApp>
 var apps = client.GetAllAppsAsync();
@@ -46,12 +46,12 @@ var apps = client.GetAllAppsAsync(skip: 100, take: 500);
 **skip:** The number of entries to skip. Default value is 0.<br />
 **take:** The number of entries to return. Maximum page size is 500. Default is 100.
 
-Get by id:
+**2) Get by id:**
 ```csharp
 //Returns a LuisApp
 var apps = client.GetAllAppsAsync("24d2a592-165d-468f-8800-7778900afc11");
 ```
-Get by name
+**3) Get by name**
 ```csharp
 //Returns a LuisApp
 var apps = client.GetAppByNameAsync("AppTest");
@@ -89,7 +89,7 @@ client.DeleteAppAsync(id: "24d2a592-165d-468f-8800-7778900afc11");
 # Intents
 
 ### Getting app intents
-Get all:
+**1) Get all:**
 ```csharp
 //Returns IReadOnlyCollection<Intent>
 var intents = client.GetAllIntentsAsync(
@@ -114,7 +114,7 @@ var intents = client.GetAllIntentsAsync(
 **skip:** The number of entries to skip. Default value is 0.<br />
 **take:** The number of entries to return. Maximum page size is 500. Default is 100.
 
-Get by id:
+**2) Get by id:**
 ```csharp
 //Returns an intent
 var intent = client.GetIntentByIdAsync(
@@ -124,7 +124,7 @@ var intent = client.GetIntentByIdAsync(
 );
 ```
 
-Get by name
+**3) Get by name**
 ```csharp
 //Returns an intent
 var intent = client.GetIntentByNameAsync(
@@ -168,7 +168,7 @@ client.DeleteIntentAsync(
 # Entities
 
 ### Getting app entities
-Get all:
+**1) Get all:**
 ```csharp
 //Returns IReadOnlyCollection<Entity>
 var entities = client.GetAllEntitiesAsync(
@@ -194,7 +194,7 @@ var entities = client.GetAllEntitiesAsync(
 **take:** The number of entries to return. Maximum page size is 500. Default is 100.
 
 
-Get by id:
+**2) Get by id:**
 ```csharp
 //Returns an entity
 var entity = client.GetEntityByIdAsync(
@@ -203,7 +203,7 @@ var entity = client.GetEntityByIdAsync(
     appVersionId: "0.1"
 );
 ```
-Get by name
+**3) Get by name**
 ```csharp
 //Returns an entity
 var entity = client.GetEntityByNameAsync(
