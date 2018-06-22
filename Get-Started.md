@@ -12,6 +12,15 @@ _* This guide is valid for 1.1.0 version_
 Ex:
 ```csharp
 var client = new LuisProgClient("Your_Authoring_Key", Regions.WestUS);
+...
+client.Dispose();
+```
+OR
+```csharp
+using (var client = new LuisProgClient("Your_Authoring_Key", Regions.WestUS))
+{
+    ...
+}
 ```
 
 Where is my Authoring Key? Check this link: [Undestand your LUIS keys](https://docs.microsoft.com/en-us/azure/cognitive-services/luis/luis-concept-keys)
@@ -26,6 +35,17 @@ Get all:
 //Returns IReadOnlyCollection<LuisApp>
 var apps = client.GetAllAppsAsync();
 ```
+By default, this method returns until 100 results.<br />
+Optionally, you can specificate the "skip" and "take" parameters to get more results:
+
+```csharp
+//Returns IReadOnlyCollection<LuisApp>
+var apps = client.GetAllAppsAsync(skip: 100, take: 500);
+```
+
+**skip:** The number of entries to skip. Default value is 0.<br />
+**take:** The number of entries to return. Maximum page size is 500. Default is 100.
+
 Get by id:
 ```csharp
 //Returns a LuisApp
@@ -77,6 +97,23 @@ var intents = client.GetAllIntentsAsync(
    appVersionId: "0.1"
 );
 ```
+
+By default, this method returns until 100 results.<br />
+Optionally, you can specificate the "skip" and "take" parameters to get more results:
+
+```csharp
+//Returns IReadOnlyCollection<Intent>
+var intents = client.GetAllIntentsAsync(
+   appId: "24d2a592-165d-468f-8800-7778900afc11",
+   appVersionId: "0.1",
+   skip: 100,
+   take: 500
+);
+```
+
+**skip:** The number of entries to skip. Default value is 0.<br />
+**take:** The number of entries to return. Maximum page size is 500. Default is 100.
+
 Get by id:
 ```csharp
 //Returns an intent
@@ -86,6 +123,7 @@ var intent = client.GetIntentByIdAsync(
     appVersionId: "0.1"
 );
 ```
+
 Get by name
 ```csharp
 //Returns an intent
@@ -138,6 +176,24 @@ var entities = client.GetAllEntitiesAsync(
    appVersionId: "0.1"
 );
 ```
+
+By default, this method returns until 100 results.<br />
+Optionally, you can specificate the "skip" and "take" parameters to get more results:
+
+```csharp
+//Returns IReadOnlyCollection<Entity>
+var entities = client.GetAllEntitiesAsync(
+   appId: "24d2a592-165d-468f-8800-7778900afc11",
+   appVersionId: "0.1"
+   skip: 100,
+   take: 500
+);
+```
+
+**skip:** The number of entries to skip. Default value is 0.<br />
+**take:** The number of entries to return. Maximum page size is 500. Default is 100.
+
+
 Get by id:
 ```csharp
 //Returns an entity
