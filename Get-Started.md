@@ -343,9 +343,19 @@ var details = client.TrainAsync(
 ### Gets the training status of all models (intents and entities)
 ```csharp
 //Returns the training list
-var trainingList = client.GetTrainingStatusListAsync(
+var trainingList = await client.GetTrainingStatusListAsync(
     appId: "24d2a592-165d-468f-8800-7778900afc11",
     appVersionId: "0.1"
+);
+```
+
+### Get the final status of the training request
+```csharp
+//Returns the training details
+var trainingDetails = await client.TrainAndGetFinalStatusAsync(
+    appId: "24d2a592-165d-468f-8800-7778900afc11",
+    appVersionId: "0.1",
+    timeout: 120 //Maximum wait time to return the final status (in seconds). Default is 60 seconds
 );
 ```
 
