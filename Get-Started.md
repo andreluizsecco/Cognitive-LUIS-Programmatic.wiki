@@ -161,9 +161,11 @@ client.RenameIntentAsync(
 client.DeleteIntentAsync(
     id: "0f1d3aa8-e397-42d1-a1d0-de2529c36c4b",
     appId: "24d2a592-165d-468f-8800-7778900afc11",
-    appVersionId: "0.1"
+    appVersionId: "0.1",
+    deleteUtterances: true
 );
 ```
+**deleteUtterances** is an optional parameter (default is false): true means delete utterances from app, false means move utterances to None intent.
 
 # Entities
 
@@ -265,6 +267,65 @@ var utterance = client.AddExampleAsync(
             }
         }
     }
+);
+```
+
+### Add a batch of labeled examples to the app
+```csharp
+var examples = new List<Example>();
+examples.Add(new Example
+{
+    Text = "Hello World!",
+    IntentName = IntentName
+});
+
+examples.Add(new Example
+{
+    Text = "This is a test Utterance",
+    IntentName = IntentName
+});
+
+//Returns BatchExample[]
+var utterances = await client.AddBatchExampleAsync(
+    appId: "24d2a592-165d-468f-8800-7778900afc11",
+    appVersionId: "0.1",
+    models: examples.ToArray()
+);
+```
+_* The maximum batch size is 100 items._
+
+### Getting/Review labeled examples
+```csharp
+//Returns IReadOnlyCollection<ReviewExample>
+var examples = await client.GetAllLabeledExamplesAsync(
+   appId: "24d2a592-165d-468f-8800-7778900afc11",
+   appVersionId: "0.1"
+);
+```
+
+By default, this method returns until 100 results.<br />
+Optionally, you can specificate the "skip" and "take" parameters to get more results:
+
+```csharp
+//Returns IReadOnlyCollection<ReviewExample>
+var examples = await client.GetAllLabeledExamplesAsync(
+   appId: "24d2a592-165d-468f-8800-7778900afc11",
+   appVersionId: "0.1"
+   skip: 100,
+   take: 500
+);
+```
+
+**skip:** The number of entries to skip. Default value is 0.<br />
+**take:** The number of entries to return. Maximum page size is 500. Default is 100.
+
+### Delete entities
+```csharp
+//Returns a task
+client.DeleteExampleAsync(
+    id: "6a90c45a-6eae-49ba-9744-34187296d586",
+    appId: "24d2a592-165d-468f-8800-7778900afc11",
+    appVersionId: "0.1"
 );
 ```
 
