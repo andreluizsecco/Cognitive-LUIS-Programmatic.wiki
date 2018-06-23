@@ -319,11 +319,11 @@ var examples = await client.GetAllLabeledExamplesAsync(
 **skip:** The number of entries to skip. Default value is 0.<br />
 **take:** The number of entries to return. Maximum page size is 500. Default is 100.
 
-### Delete entities
+### Delete example labels
 ```csharp
 //Returns a task
 client.DeleteExampleAsync(
-    id: "6a90c45a-6eae-49ba-9744-34187296d586",
+    id: "9b723179-8c47-4dc9-898f-3d04c7c4d6b1",
     appId: "24d2a592-165d-468f-8800-7778900afc11",
     appVersionId: "0.1"
 );
