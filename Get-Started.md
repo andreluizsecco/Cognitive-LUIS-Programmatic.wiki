@@ -357,6 +357,6 @@ var publishDetails = client.PublishAsync(
     appId: "24d2a592-165d-468f-8800-7778900afc11",
     appVersionId: "0.1",
     isStaging: false,
-    region: "westus" // If the app is created in "westeurope", then the publish location is also "westeurope". For all other app locations, the publish location is "westus"
+    region: "westus" // The publish location is determined from the creation location. To publish to more than one region, the region properties should be a comma-separated list, "region": "westus, westeurope".
 );
 ```
