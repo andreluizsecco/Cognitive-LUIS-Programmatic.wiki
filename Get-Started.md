@@ -33,14 +33,14 @@ Below, you can see some examples:
 **1) Get all:**
 ```csharp
 //Returns IReadOnlyCollection<LuisApp>
-var apps = client.GetAllAppsAsync();
+var apps = await client.GetAllAppsAsync();
 ```
 By default, this method returns until 100 results.<br />
 Optionally, you can specificate the "skip" and "take" parameters to get more results:
 
 ```csharp
 //Returns IReadOnlyCollection<LuisApp>
-var apps = client.GetAllAppsAsync(skip: 100, take: 500);
+var apps = await client.GetAllAppsAsync(skip: 100, take: 500);
 ```
 
 **skip:** The number of entries to skip. Default value is 0.<br />
@@ -49,18 +49,18 @@ var apps = client.GetAllAppsAsync(skip: 100, take: 500);
 **2) Get by id:**
 ```csharp
 //Returns a LuisApp
-var apps = client.GetAllAppsAsync("24d2a592-165d-468f-8800-7778900afc11");
+var apps = await client.GetAllAppsAsync("24d2a592-165d-468f-8800-7778900afc11");
 ```
 **3) Get by name**
 ```csharp
 //Returns a LuisApp
-var apps = client.GetAppByNameAsync("AppTest");
+var apps = await client.GetAppByNameAsync("AppTest");
 ```
 
 ### Create apps
 ```csharp
 //Returns app id
-var appId = client.AddAppAsync(
+var appId = await client.AddAppAsync(
     name: "AppTest",
     description: "App description",
     culture: "en-us",
@@ -73,7 +73,7 @@ var appId = client.AddAppAsync(
 ### Rename apps
 ```csharp
 //Returns a task
-client.RenameAppAsync(
+await client.RenameAppAsync(
     id: "24d2a592-165d-468f-8800-7778900afc11",
     name: "NewNameApp",
     description: "New app description"
@@ -83,7 +83,7 @@ client.RenameAppAsync(
 ### Delete apps
 ```csharp
 //Returns a task
-client.DeleteAppAsync(id: "24d2a592-165d-468f-8800-7778900afc11");
+await client.DeleteAppAsync(id: "24d2a592-165d-468f-8800-7778900afc11");
 ```
 
 # Intents
@@ -92,7 +92,7 @@ client.DeleteAppAsync(id: "24d2a592-165d-468f-8800-7778900afc11");
 **1) Get all:**
 ```csharp
 //Returns IReadOnlyCollection<Intent>
-var intents = client.GetAllIntentsAsync(
+var intents = await client.GetAllIntentsAsync(
    appId: "24d2a592-165d-468f-8800-7778900afc11",
    appVersionId: "0.1"
 );
@@ -103,7 +103,7 @@ Optionally, you can specificate the "skip" and "take" parameters to get more res
 
 ```csharp
 //Returns IReadOnlyCollection<Intent>
-var intents = client.GetAllIntentsAsync(
+var intents = await client.GetAllIntentsAsync(
    appId: "24d2a592-165d-468f-8800-7778900afc11",
    appVersionId: "0.1",
    skip: 100,
@@ -117,7 +117,7 @@ var intents = client.GetAllIntentsAsync(
 **2) Get by id:**
 ```csharp
 //Returns an intent
-var intent = client.GetIntentByIdAsync(
+var intent = await client.GetIntentByIdAsync(
     id : "0f1d3aa8-e397-42d1-a1d0-de2529c36c4b",
     appId: "24d2a592-165d-468f-8800-7778900afc11",
     appVersionId: "0.1"
@@ -127,7 +127,7 @@ var intent = client.GetIntentByIdAsync(
 **3) Get by name**
 ```csharp
 //Returns an intent
-var intent = client.GetIntentByNameAsync(
+var intent = await client.GetIntentByNameAsync(
     name : "IntentTest",
     appId: "24d2a592-165d-468f-8800-7778900afc11",
     appVersionId: "0.1"
@@ -137,7 +137,7 @@ var intent = client.GetIntentByNameAsync(
 ### Create intents
 ```csharp
 //Returns intent id
-var intentId = client.AddIntentAsync(
+var intentId = await client.AddIntentAsync(
     name: "IntentTest",
     appId: "24d2a592-165d-468f-8800-7778900afc11",
     appVersionId: "0.1"
@@ -147,7 +147,7 @@ var intentId = client.AddIntentAsync(
 ### Rename intents
 ```csharp
 //Returns a task
-client.RenameIntentAsync(
+await client.RenameIntentAsync(
     id: "0f1d3aa8-e397-42d1-a1d0-de2529c36c4b",
     name: "NewIntent",
     appId: "24d2a592-165d-468f-8800-7778900afc11",
@@ -158,7 +158,7 @@ client.RenameIntentAsync(
 ### Delete intents
 ```csharp
 //Returns a task
-client.DeleteIntentAsync(
+await client.DeleteIntentAsync(
     id: "0f1d3aa8-e397-42d1-a1d0-de2529c36c4b",
     appId: "24d2a592-165d-468f-8800-7778900afc11",
     appVersionId: "0.1",
@@ -173,7 +173,7 @@ client.DeleteIntentAsync(
 **1) Get all:**
 ```csharp
 //Returns IReadOnlyCollection<Entity>
-var entities = client.GetAllEntitiesAsync(
+var entities = await client.GetAllEntitiesAsync(
    appId: "24d2a592-165d-468f-8800-7778900afc11",
    appVersionId: "0.1"
 );
@@ -184,7 +184,7 @@ Optionally, you can specificate the "skip" and "take" parameters to get more res
 
 ```csharp
 //Returns IReadOnlyCollection<Entity>
-var entities = client.GetAllEntitiesAsync(
+var entities = await client.GetAllEntitiesAsync(
    appId: "24d2a592-165d-468f-8800-7778900afc11",
    appVersionId: "0.1"
    skip: 100,
@@ -199,7 +199,7 @@ var entities = client.GetAllEntitiesAsync(
 **2) Get by id:**
 ```csharp
 //Returns an entity
-var entity = client.GetEntityByIdAsync(
+var entity = await client.GetEntityByIdAsync(
     id : "6a90c45a-6eae-49ba-9744-34187296d586",
     appId: "24d2a592-165d-468f-8800-7778900afc11",
     appVersionId: "0.1"
@@ -208,7 +208,7 @@ var entity = client.GetEntityByIdAsync(
 **3) Get by name**
 ```csharp
 //Returns an entity
-var entity = client.GetEntityByNameAsync(
+var entity = await client.GetEntityByNameAsync(
     name : "EntityTest",
     appId: "24d2a592-165d-468f-8800-7778900afc11",
     appVersionId: "0.1"
@@ -218,7 +218,7 @@ var entity = client.GetEntityByNameAsync(
 ### Create entities
 ```csharp
 //Returns entity id
-var entityId = client.AddEntityAsync(
+var entityId = await client.AddEntityAsync(
     name: "EntityTest",
     appId: "24d2a592-165d-468f-8800-7778900afc11",
     appVersionId: "0.1"
@@ -228,7 +228,7 @@ var entityId = client.AddEntityAsync(
 ### Rename entities
 ```csharp
 //Returns a task
-client.RenameEntityAsync(
+await client.RenameEntityAsync(
     id: "6a90c45a-6eae-49ba-9744-34187296d586",
     name: "NewEntity",
     appId: "24d2a592-165d-468f-8800-7778900afc11",
@@ -239,7 +239,7 @@ client.RenameEntityAsync(
 ### Delete entities
 ```csharp
 //Returns a task
-client.DeleteEntityAsync(
+await client.DeleteEntityAsync(
     id: "6a90c45a-6eae-49ba-9744-34187296d586",
     appId: "24d2a592-165d-468f-8800-7778900afc11",
     appVersionId: "0.1"
@@ -250,7 +250,7 @@ client.DeleteEntityAsync(
 
 ### Add labeled example to the app
 ```csharp
-var utterance = client.AddExampleAsync(
+var utterance = await client.AddExampleAsync(
     appId: "24d2a592-165d-468f-8800-7778900afc11",
     appVersionId: "0.1",
     new Example
@@ -322,7 +322,7 @@ var examples = await client.GetAllLabeledExamplesAsync(
 ### Delete example labels
 ```csharp
 //Returns a task
-client.DeleteExampleAsync(
+await client.DeleteExampleAsync(
     id: "9b723179-8c47-4dc9-898f-3d04c7c4d6b1",
     appId: "24d2a592-165d-468f-8800-7778900afc11",
     appVersionId: "0.1"
@@ -334,7 +334,7 @@ client.DeleteExampleAsync(
 ### Sends a training request
 ```csharp
 //Returns the training details
-var details = client.TrainAsync(
+var details = await client.TrainAsync(
     appId: "24d2a592-165d-468f-8800-7778900afc11",
     appVersionId: "0.1"
 );
@@ -363,7 +363,7 @@ var trainingDetails = await client.TrainAndGetFinalStatusAsync(
 
 ```csharp
 //Returns the publish details
-var publishDetails = client.PublishAsync(
+var publishDetails = await client.PublishAsync(
     appId: "24d2a592-165d-468f-8800-7778900afc11",
     appVersionId: "0.1",
     isStaging: false,
