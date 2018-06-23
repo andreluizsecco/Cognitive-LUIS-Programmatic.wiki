@@ -349,7 +349,7 @@ var trainingList = await client.GetTrainingStatusListAsync(
 );
 ```
 
-### Get the final status of the training request
+### Sends a training request and get final status
 ```csharp
 //Returns the training details
 var trainingDetails = await client.TrainAndGetFinalStatusAsync(
