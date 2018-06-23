@@ -21,7 +21,7 @@ _* References to yearly quarters (Q1, Q2, Q3, Q4) are calendar-based_
 * Review labeled examples ([Issue #12](https://github.com/andreluizsecco/Cognitive-LUIS-Programmatic/issues/12))
 * Delete example labels ([Issue #11](https://github.com/andreluizsecco/Cognitive-LUIS-Programmatic/issues/11))
 ### Train
-* Get the final status of the training request ([Issue #7](https://github.com/andreluizsecco/Cognitive-LUIS-Programmatic/issues/7))
+* Sends a training request and get final status ([Issue #7](https://github.com/andreluizsecco/Cognitive-LUIS-Programmatic/issues/7))
 ### Others
 * Changed "Location" enum name to "Regions" [**Breaking Change**] ([Issue #13](https://github.com/andreluizsecco/Cognitive-LUIS-Programmatic/issues/13))
 
