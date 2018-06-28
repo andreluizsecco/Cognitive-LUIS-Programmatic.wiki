@@ -4,7 +4,7 @@ Below is the roadmap for Cognitive-LUIS-Programmatic. Please note that feature p
 | Release | Time frame* |
 | ------- | ----------- |
 | 1.2     | -     |
-| 1.1     | Q1-Q2 2018 (Released)     |
+| [1.1](https://github.com/andreluizsecco/Cognitive-LUIS-Programmatic/milestone/1)     | Q1-Q2 2018 (Released)     |
  
 _* References to yearly quarters (Q1, Q2, Q3, Q4) are calendar-based_
 
