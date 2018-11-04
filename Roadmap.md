@@ -3,13 +3,15 @@ Below is the roadmap for Cognitive-LUIS-Programmatic. Please note that feature p
 ## Schedule
 | Release | Time frame* |
 | ------- | ----------- |
-| 1.2     | -     |
+| 1.2     | Q1 2019     |
 | [1.1](https://github.com/andreluizsecco/Cognitive-LUIS-Programmatic/milestone/1)     | Q1-Q2 2018 (Released)     |
  
 _* References to yearly quarters (Q1, Q2, Q3, Q4) are calendar-based_
 
-## Backlog
+## Release 1.2
+* Bug fixes
 * Create another types of entities
+* Support versions endpoint
 
 <br/>
 
