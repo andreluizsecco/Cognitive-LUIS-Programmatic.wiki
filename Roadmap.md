@@ -12,6 +12,7 @@ _* References to yearly quarters (Q1, Q2, Q3, Q4) are calendar-based_
 * Bug fixes
 * Create another types of entities
 * Support versions endpoint
+* Rename namespaces (for better organization)
 
 <br/>
 
