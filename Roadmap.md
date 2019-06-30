@@ -8,15 +8,23 @@ Below is the roadmap for Cognitive-LUIS-Programmatic. Please note that feature p
  
 _* References to yearly quarters (Q1, Q2, Q3, Q4) are calendar-based_
 
-## Release 1.2
-* Bug fixes
-* Create another types of entities
-* Support versions endpoint
-* Rename namespaces (for better organization)
+<br />
+
+## New Features and changes in v1.2.0 (latest released version)
+
+### Entities
+* Support to entities types: **Simple**, **Composite**, **Closed list**, **Regex** and **Pattern any**.
+
+### Versions
+* Implemented **GetAllAsync** and **GetByIdAsync** methods to return information about app versions. ([Issue #20](https://github.com/andreluizsecco/Cognitive-LUIS-Programmatic/issues/20))
+
+### Others
+* Renamed namespaces for better organization. ([Issue #22](https://github.com/andreluizsecco/Cognitive-LUIS-Programmatic/issues/22))
+* Bug fixes.
 
 <br/>
 
-## New Features and changes in v1.1.0 (latest released version)
+## Features and changes in v1.1.0
 ### Apps, Intents and Entities
 * "skip" and "take" optional parameters for GetAll methods ([Issue #5](https://github.com/andreluizsecco/Cognitive-LUIS-Programmatic/issues/5))
 * Optional parameter to remove all utterances when deleting intents
