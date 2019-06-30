@@ -19,7 +19,7 @@ _* References to yearly quarters (Q1, Q2, Q3, Q4) are calendar-based_
 * Implemented **GetAllAsync** and **GetByIdAsync** methods to return information about app versions. ([Issue #20](https://github.com/andreluizsecco/Cognitive-LUIS-Programmatic/issues/20))
 
 ### Others
-* Renamed namespaces for better organization. ([Issue #22](https://github.com/andreluizsecco/Cognitive-LUIS-Programmatic/issues/22))
+* Renamed namespaces for better organization. [**Breaking Change**] ([Issue #22](https://github.com/andreluizsecco/Cognitive-LUIS-Programmatic/issues/22))
 * Bug fixes.
 
 <br/>
