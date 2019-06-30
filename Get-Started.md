@@ -7,7 +7,7 @@ For all requests, you will need to instantiate the LuisProgClient class, passing
 * WestEurope
 * AustraliaEast
 
-_* This guide is valid for 1.1.0 version_
+_* This guide is valid for 1.2.0 version_
 
 Ex:
 ```csharp
@@ -33,14 +33,14 @@ Below, you can see some examples:
 **1) Get all:**
 ```csharp
 //Returns IReadOnlyCollection<LuisApp>
-var apps = await client.GetAllAppsAsync();
+var apps = await client.Apps.GetAllAsync();
 ```
 By default, this method returns until 100 results.<br />
 Optionally, you can specificate the "skip" and "take" parameters to get more results:
 
 ```csharp
 //Returns IReadOnlyCollection<LuisApp>
-var apps = await client.GetAllAppsAsync(skip: 100, take: 500);
+var apps = await client.Apps.GetAllAsync(skip: 100, take: 500);
 ```
 
 **skip:** The number of entries to skip. Default value is 0.<br />
@@ -49,18 +49,18 @@ var apps = await client.GetAllAppsAsync(skip: 100, take: 500);
 **2) Get by id:**
 ```csharp
 //Returns a LuisApp
-var apps = await client.GetAllAppsAsync("24d2a592-165d-468f-8800-7778900afc11");
+var apps = await client.Apps.GetAllAsync("24d2a592-165d-468f-8800-7778900afc11");
 ```
 **3) Get by name**
 ```csharp
 //Returns a LuisApp
-var apps = await client.GetAppByNameAsync("AppTest");
+var apps = await client.Apps.GetByNameAsync("AppTest");
 ```
 
 ### Create apps
 ```csharp
 //Returns app id
-var appId = await client.AddAppAsync(
+var appId = await client.Apps.AddAsync(
     name: "AppTest",
     description: "App description",
     culture: "en-us",
@@ -73,7 +73,7 @@ var appId = await client.AddAppAsync(
 ### Rename apps
 ```csharp
 //Returns a task
-await client.RenameAppAsync(
+await client.Apps.RenameAsync(
     id: "24d2a592-165d-468f-8800-7778900afc11",
     name: "NewNameApp",
     description: "New app description"
@@ -83,7 +83,7 @@ await client.RenameAppAsync(
 ### Delete apps
 ```csharp
 //Returns a task
-await client.DeleteAppAsync(id: "24d2a592-165d-468f-8800-7778900afc11");
+await client.Apps.DeleteAsync(id: "24d2a592-165d-468f-8800-7778900afc11");
 ```
 
 # Intents
@@ -92,7 +92,7 @@ await client.DeleteAppAsync(id: "24d2a592-165d-468f-8800-7778900afc11");
 **1) Get all:**
 ```csharp
 //Returns IReadOnlyCollection<Intent>
-var intents = await client.GetAllIntentsAsync(
+var intents = await client.Intents.GetAllAsync(
    appId: "24d2a592-165d-468f-8800-7778900afc11",
    appVersionId: "0.1"
 );
@@ -103,7 +103,7 @@ Optionally, you can specificate the "skip" and "take" parameters to get more res
 
 ```csharp
 //Returns IReadOnlyCollection<Intent>
-var intents = await client.GetAllIntentsAsync(
+var intents = await client.Intents.GetAllAsync(
    appId: "24d2a592-165d-468f-8800-7778900afc11",
    appVersionId: "0.1",
    skip: 100,
@@ -117,7 +117,7 @@ var intents = await client.GetAllIntentsAsync(
 **2) Get by id:**
 ```csharp
 //Returns an intent
-var intent = await client.GetIntentByIdAsync(
+var intent = await client.Intents.GetByIdAsync(
     id : "0f1d3aa8-e397-42d1-a1d0-de2529c36c4b",
     appId: "24d2a592-165d-468f-8800-7778900afc11",
     appVersionId: "0.1"
@@ -127,7 +127,7 @@ var intent = await client.GetIntentByIdAsync(
 **3) Get by name**
 ```csharp
 //Returns an intent
-var intent = await client.GetIntentByNameAsync(
+var intent = await client.Intents.GetByNameAsync(
     name : "IntentTest",
     appId: "24d2a592-165d-468f-8800-7778900afc11",
     appVersionId: "0.1"
@@ -137,7 +137,7 @@ var intent = await client.GetIntentByNameAsync(
 ### Create intents
 ```csharp
 //Returns intent id
-var intentId = await client.AddIntentAsync(
+var intentId = await client.Intents.AddAsync(
     name: "IntentTest",
     appId: "24d2a592-165d-468f-8800-7778900afc11",
     appVersionId: "0.1"
@@ -147,7 +147,7 @@ var intentId = await client.AddIntentAsync(
 ### Rename intents
 ```csharp
 //Returns a task
-await client.RenameIntentAsync(
+await client.Intents.RenameAsync(
     id: "0f1d3aa8-e397-42d1-a1d0-de2529c36c4b",
     name: "NewIntent",
     appId: "24d2a592-165d-468f-8800-7778900afc11",
@@ -158,7 +158,7 @@ await client.RenameIntentAsync(
 ### Delete intents
 ```csharp
 //Returns a task
-await client.DeleteIntentAsync(
+await client.Intents.DeleteAsync(
     id: "0f1d3aa8-e397-42d1-a1d0-de2529c36c4b",
     appId: "24d2a592-165d-468f-8800-7778900afc11",
     appVersionId: "0.1",
@@ -250,7 +250,7 @@ await client.DeleteEntityAsync(
 
 ### Add labeled example to the app
 ```csharp
-var utterance = await client.AddExampleAsync(
+var utterance = await client.Examples.AddAsync(
     appId: "24d2a592-165d-468f-8800-7778900afc11",
     appVersionId: "0.1",
     new Example
@@ -286,7 +286,7 @@ examples.Add(new Example
 });
 
 //Returns BatchExample[]
-var utterances = await client.AddBatchExampleAsync(
+var utterances = await client.Examples.AddBatchAsync(
     appId: "24d2a592-165d-468f-8800-7778900afc11",
     appVersionId: "0.1",
     models: examples.ToArray()
@@ -297,7 +297,7 @@ _* The maximum batch size is 100 items._
 ### Getting/Review labeled examples
 ```csharp
 //Returns IReadOnlyCollection<ReviewExample>
-var examples = await client.GetAllLabeledExamplesAsync(
+var examples = await client.Examples.GetAllAsync(
    appId: "24d2a592-165d-468f-8800-7778900afc11",
    appVersionId: "0.1"
 );
@@ -308,7 +308,7 @@ Optionally, you can specificate the "skip" and "take" parameters to get more res
 
 ```csharp
 //Returns IReadOnlyCollection<ReviewExample>
-var examples = await client.GetAllLabeledExamplesAsync(
+var examples = await client.Examples.GetAllAsync(
    appId: "24d2a592-165d-468f-8800-7778900afc11",
    appVersionId: "0.1"
    skip: 100,
@@ -322,7 +322,7 @@ var examples = await client.GetAllLabeledExamplesAsync(
 ### Delete example labels
 ```csharp
 //Returns a task
-await client.DeleteExampleAsync(
+await client.Examples.DeleteAsync(
     id: "9b723179-8c47-4dc9-898f-3d04c7c4d6b1",
     appId: "24d2a592-165d-468f-8800-7778900afc11",
     appVersionId: "0.1"
@@ -334,7 +334,7 @@ await client.DeleteExampleAsync(
 ### Sends a training request
 ```csharp
 //Returns the training details
-var details = await client.TrainAsync(
+var details = await client.Training.TrainAsync(
     appId: "24d2a592-165d-468f-8800-7778900afc11",
     appVersionId: "0.1"
 );
@@ -343,7 +343,7 @@ var details = await client.TrainAsync(
 ### Gets the training status of all models (intents and entities)
 ```csharp
 //Returns the training list
-var trainingList = await client.GetTrainingStatusListAsync(
+var trainingList = await client.Training.GetStatusListAsync(
     appId: "24d2a592-165d-468f-8800-7778900afc11",
     appVersionId: "0.1"
 );
@@ -352,7 +352,7 @@ var trainingList = await client.GetTrainingStatusListAsync(
 ### Sends a training request and get final status
 ```csharp
 //Returns the training details
-var trainingDetails = await client.TrainAndGetFinalStatusAsync(
+var trainingDetails = await client.Training.TrainAndGetFinalStatusAsync(
     appId: "24d2a592-165d-468f-8800-7778900afc11",
     appVersionId: "0.1",
     timeout: 120 //Maximum wait time to return the final status (in seconds). Default is 60 seconds
@@ -363,10 +363,13 @@ var trainingDetails = await client.TrainAndGetFinalStatusAsync(
 
 ```csharp
 //Returns the publish details
-var publishDetails = await client.PublishAsync(
+var publishDetails = await client.Publishing.PublishAsync(
     appId: "24d2a592-165d-468f-8800-7778900afc11",
     appVersionId: "0.1",
     isStaging: false,
-    region: "westus" // The publish location is determined from the creation location. To publish to more than one region, the region properties should be a comma-separated list, "region": "westus, westeurope".
+    directVersionPublish: false // The publish location is determined from the creation location. To publish to more than one region, the region properties should be a comma-separated list, "region": "westus, westeurope".
 );
 ```
+
+**isStaging:** This flag should be set to true in case you want to publish to the STAGING slot, otherwise the application version will be published to the PRODUCTION slot.<br />
+**directVersionPublish:** In case you do not want to publish to either the PRODUCTION or STAGING slots, you can set the flag "directVersionPublish" to true and query the endpoint [directly using the versionId] (https://westus.dev.cognitive.microsoft.com/docs/services/luis-endpoint-api-v3-0-preview/operations/5cb0a9459a1fe8fa44c28dd8).
