@@ -172,8 +172,37 @@ await client.Intents.DeleteAsync(
 ### Getting app entities
 **1) Get all:**
 ```csharp
+//Simple entities
 //Returns IReadOnlyCollection<Entity>
-var entities = await client.GetAllEntitiesAsync(
+var entities = await client.Entities.GetAllSimpleEntitiesAsync(
+   appId: "24d2a592-165d-468f-8800-7778900afc11",
+   appVersionId: "0.1"
+);
+
+//Composite entities
+//Returns IReadOnlyCollection<CompositeEntity>
+var entities = await client.Entities.GetAllCompositeEntitiesAsync(
+   appId: "24d2a592-165d-468f-8800-7778900afc11",
+   appVersionId: "0.1"
+);
+
+//ClosedList entities
+//Returns IReadOnlyCollection<ClosedListEntity>
+var entities = await client.Entities.GetAllClosedListEntitiesAsync(
+   appId: "24d2a592-165d-468f-8800-7778900afc11",
+   appVersionId: "0.1"
+);
+
+//Regex entities
+//Returns IReadOnlyCollection<RegexEntity>
+var entities = await client.Entities.GetAllRegexEntitiesAsync(
+   appId: "24d2a592-165d-468f-8800-7778900afc11",
+   appVersionId: "0.1"
+);
+
+//PatternAny entities
+//Returns IReadOnlyCollection<PatternAnyEntity>
+var entities = await client.Entities.GetAllPatternAnyEntitiesAsync(
    appId: "24d2a592-165d-468f-8800-7778900afc11",
    appVersionId: "0.1"
 );
@@ -183,8 +212,45 @@ By default, this method returns until 100 results.<br />
 Optionally, you can specificate the "skip" and "take" parameters to get more results:
 
 ```csharp
+//Simple entities
 //Returns IReadOnlyCollection<Entity>
-var entities = await client.GetAllEntitiesAsync(
+var entities = await client.Entities.GetAllSimpleEntitiesAsync(
+   appId: "24d2a592-165d-468f-8800-7778900afc11",
+   appVersionId: "0.1"
+   skip: 100,
+   take: 500
+);
+
+//Composite entities
+//Returns IReadOnlyCollection<CompositeEntity>
+var entities = await client.Entities.GetAllCompositeEntitiesAsync(
+   appId: "24d2a592-165d-468f-8800-7778900afc11",
+   appVersionId: "0.1"
+   skip: 100,
+   take: 500
+);
+
+//ClosedList entities
+//Returns IReadOnlyCollection<ClosedListEntity>
+var entities = await client.Entities.GetAllClosedListEntitiesAsync(
+   appId: "24d2a592-165d-468f-8800-7778900afc11",
+   appVersionId: "0.1"
+   skip: 100,
+   take: 500
+);
+
+//Regex entities
+//Returns IReadOnlyCollection<RegexEntity>
+var entities = await client.Entities.GetAllRegexEntitiesAsync(
+   appId: "24d2a592-165d-468f-8800-7778900afc11",
+   appVersionId: "0.1"
+   skip: 100,
+   take: 500
+);
+
+//PatternAny entities
+//Returns IReadOnlyCollection<PatternAnyEntity>
+var entities = await client.Entities.GetAllPatternAnyEntitiesAsync(
    appId: "24d2a592-165d-468f-8800-7778900afc11",
    appVersionId: "0.1"
    skip: 100,
@@ -198,8 +264,36 @@ var entities = await client.GetAllEntitiesAsync(
 
 **2) Get by id:**
 ```csharp
-//Returns an entity
-var entity = await client.GetEntityByIdAsync(
+//Returns an simple entity
+var entity = await client.Entities.GetSimpleEntityByIdAsync(
+    id : "6a90c45a-6eae-49ba-9744-34187296d586",
+    appId: "24d2a592-165d-468f-8800-7778900afc11",
+    appVersionId: "0.1"
+);
+
+//Returns an composite entity
+var entity = await client.Entities.GetCompositeEntityByIdAsync(
+    id : "6a90c45a-6eae-49ba-9744-34187296d586",
+    appId: "24d2a592-165d-468f-8800-7778900afc11",
+    appVersionId: "0.1"
+);
+
+//Returns an closed list entity
+var entity = await client.Entities.GetClosedListEntityByIdAsync(
+    id : "6a90c45a-6eae-49ba-9744-34187296d586",
+    appId: "24d2a592-165d-468f-8800-7778900afc11",
+    appVersionId: "0.1"
+);
+
+//Returns an regex entity
+var entity = await client.Entities.GetRegexEntityByIdAsync(
+    id : "6a90c45a-6eae-49ba-9744-34187296d586",
+    appId: "24d2a592-165d-468f-8800-7778900afc11",
+    appVersionId: "0.1"
+);
+
+//Returns an pattern any entity
+var entity = await client.Entities.GetPatternAnyEntityByIdAsync(
     id : "6a90c45a-6eae-49ba-9744-34187296d586",
     appId: "24d2a592-165d-468f-8800-7778900afc11",
     appVersionId: "0.1"
@@ -207,8 +301,36 @@ var entity = await client.GetEntityByIdAsync(
 ```
 **3) Get by name**
 ```csharp
-//Returns an entity
-var entity = await client.GetEntityByNameAsync(
+//Returns an simple entity
+var entity = await client.Entities.GetSimpleEntityByNameAsync(
+    name : "EntityTest",
+    appId: "24d2a592-165d-468f-8800-7778900afc11",
+    appVersionId: "0.1"
+);
+
+//Returns an composite entity
+var entity = await client.Entities.GetCompositeEntityByNameAsync(
+    name : "EntityTest",
+    appId: "24d2a592-165d-468f-8800-7778900afc11",
+    appVersionId: "0.1"
+);
+
+//Returns an closed list entity
+var entity = await client.Entities.GetClosedListEntityByNameAsync(
+    name : "EntityTest",
+    appId: "24d2a592-165d-468f-8800-7778900afc11",
+    appVersionId: "0.1"
+);
+
+//Returns an regex entity
+var entity = await client.Entities.GetRegexEntityByNameAsync(
+    name : "EntityTest",
+    appId: "24d2a592-165d-468f-8800-7778900afc11",
+    appVersionId: "0.1"
+);
+
+//Returns an pattern any entity
+var entity = await client.Entities.GetPatternAnyEntityByNameAsync(
     name : "EntityTest",
     appId: "24d2a592-165d-468f-8800-7778900afc11",
     appVersionId: "0.1"
@@ -217,9 +339,49 @@ var entity = await client.GetEntityByNameAsync(
 
 ### Create entities
 ```csharp
+//Simple entity
 //Returns entity id
-var entityId = await client.AddEntityAsync(
+var entityId = await client.Entities.AddSimpleEntityAsync(
     name: "EntityTest",
+    appId: "24d2a592-165d-468f-8800-7778900afc11",
+    appVersionId: "0.1"
+);
+
+//Composite entity
+//Returns entity id
+var entityId = await client.Entities.AddCompositeEntityAsync(
+    name: "EntityTest",
+    children: new[] { "OtherExistingEntityName1", "OtherExistingEntityName2" },
+    appId: "24d2a592-165d-468f-8800-7778900afc11",
+    appVersionId: "0.1"
+);
+
+//ClosedList entity
+//Returns entity id
+var entityId = await client.Entities.AddClosedListEntityAsync(
+    name: "StatesEntityTest",
+    subLists: new ClosedListItem[] 
+    {
+        new ClosedListItem() { CanonicalForm = "New York", List = new[] { "NY", "New York" } }
+    },
+    appId: "24d2a592-165d-468f-8800-7778900afc11",
+    appVersionId: "0.1"
+);
+
+//Regex entity
+//Returns entity id
+var entityId = await client.Entities.AddRegexEntityAsync(
+    name: "EntityTest",
+    regexPattern: "[0-9]-[0-9]",
+    appId: "24d2a592-165d-468f-8800-7778900afc11",
+    appVersionId: "0.1"
+);
+
+//PatternAny entity
+//Returns entity id
+var entityId = await client.Entities.AddPatternAnyEntityAsync(
+    name: "EntityTest",
+    explicitList: new[] { "item1", "item2" },
     appId: "24d2a592-165d-468f-8800-7778900afc11",
     appVersionId: "0.1"
 );
@@ -228,18 +390,52 @@ var entityId = await client.AddEntityAsync(
 ### Rename entities
 ```csharp
 //Returns a task
-await client.RenameEntityAsync(
+await client.Entities.RenameAsync(
     id: "6a90c45a-6eae-49ba-9744-34187296d586",
     name: "NewEntity",
     appId: "24d2a592-165d-468f-8800-7778900afc11",
     appVersionId: "0.1"
 );
 ```
+* _This method works for any type of entity._
 
 ### Delete entities
 ```csharp
+//Simple entity
 //Returns a task
-await client.DeleteEntityAsync(
+await client.Entities.DeleteSimpleEntityAsync(
+    id: "6a90c45a-6eae-49ba-9744-34187296d586",
+    appId: "24d2a592-165d-468f-8800-7778900afc11",
+    appVersionId: "0.1"
+);
+
+//Composite entity
+//Returns a task
+await client.Entities.DeleteCompositeEntityAsync(
+    id: "6a90c45a-6eae-49ba-9744-34187296d586",
+    appId: "24d2a592-165d-468f-8800-7778900afc11",
+    appVersionId: "0.1"
+);
+
+//Closed list entity
+//Returns a task
+await client.Entities.DeleteClosedListEntityAsync(
+    id: "6a90c45a-6eae-49ba-9744-34187296d586",
+    appId: "24d2a592-165d-468f-8800-7778900afc11",
+    appVersionId: "0.1"
+);
+
+//Regex entity
+//Returns a task
+await client.Entities.DeleteRegexEntityAsync(
+    id: "6a90c45a-6eae-49ba-9744-34187296d586",
+    appId: "24d2a592-165d-468f-8800-7778900afc11",
+    appVersionId: "0.1"
+);
+
+//Pattern any entity
+//Returns a task
+await client.Entities.DeletePatternAnyEntityAsync(
     id: "6a90c45a-6eae-49ba-9744-34187296d586",
     appId: "24d2a592-165d-468f-8800-7778900afc11",
     appVersionId: "0.1"
